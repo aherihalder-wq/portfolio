@@ -116,7 +116,7 @@ const ILLUSTRATIONS = [
    img       cover image
    doorImg   (optional) a different picture for the world door on the main page
    tags      small labels
-   team      e.g. "With Shreya Sawant" or "Solo project" ("" to hide)
+   team      e.g. "Group project" or "Solo project" ("" to hide)
    specs     key facts as ["Label", "Value"] pairs
    overview  2-3 sentences that open the case study
    problem   the problem or How-Might-We
@@ -144,7 +144,7 @@ const PROJECTS = [
     note: "₹2,000, folds flat, needs no electricity.",
     img: "assets/img/maathri.jpg",
     tags: ["Field research", "CAD", "Service system", "Costing"],
-    team: "With Shreya Sawant",
+    team: "Group project",
     specs: [
       ["Size", "1900 × 900 × 500 mm"],
       ["Frame", "Mild steel, hollow tube"],
@@ -445,7 +445,7 @@ const PROJECTS = [
     kind: "Product Design · Ergonomics",
     one: "An add-on back support that improves posture on the existing Learning Commons chairs.",
     note: "We did not replace a single chair. We gave them a back.",
-    img: "assets/img/posture.jpg",
+    img: "assets/img/posture-banner.jpg",
     tags: ["Posture study", "Anthropometry", "Prototype"],
     team: "Group project",
     specs: [
