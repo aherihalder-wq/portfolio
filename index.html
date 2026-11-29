@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261130a";
+    var SITE_V = "20261130b";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -479,6 +479,11 @@ footer{background:var(--bg)}
 .en{border-left-color:#A8461F}
 .id-actions .btn{color:#fff}
 
+/* no entrance animations or waits: everything is on screen straight away
+   (the photo card still follows your scroll, since that never makes you wait) */
+html.anim .big .ln i, html.anim [data-split] .ln i, html.anim .reveal, html.anim .name, html.anim .hero-sub, html.anim .tv-in, html.anim .pill{opacity:1; transform:none; translate:0 0; transition:none}
+.acc details p, .lan{animation:none}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -611,8 +616,8 @@ footer{background:var(--bg)}
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261130a"></script>
-<script src="icons.js?v=20261130a"></script>
+<script src="content.js?v=20261130b"></script>
+<script src="icons.js?v=20261130b"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -719,18 +724,7 @@ $("#doors").innerHTML = `
     <span class="door-bot"><h3>${esc(W.illustration.name)}</h3><p>${esc(W.illustration.line)}</p><span class="enter">Step in <b aria-hidden="true">→</b></span></span>
   </a>`;
 
-/* door click: a circle in the world's colour grows from the click, then the world opens */
-document.querySelectorAll("[data-portal]").forEach(a => a.addEventListener("click", e => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || e.metaKey || e.ctrlKey) return;
-  e.preventDefault();
-  const w = document.createElement("div"); w.className = "warp"; w.style.background = a.dataset.portal;
-  const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
-  w.style.left = x + "px"; w.style.top = y + "px"; document.body.appendChild(w);
-  const need = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 20 + 2;
-  requestAnimationFrame(() => requestAnimationFrame(() => w.style.transform = `scale(${need})`));
-  setTimeout(() => location.href = a.getAttribute("href"), 750);
-}));
-addEventListener("pageshow", e => { if (e.persisted) document.querySelectorAll(".warp").forEach(w => w.remove()); });
+/* world panels are plain links: they open their page straight away */
 
 /* ---- Toolkit dock ---- */
 (() => {
@@ -901,6 +895,6 @@ $("#copy").addEventListener("click", () => {
   });
 })();
 </script>
-<script src="cursor.js?v=20261130a"></script>
+<script src="cursor.js?v=20261130b"></script>
 </body>
 </html>
