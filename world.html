@@ -19,7 +19,7 @@
 <meta name="description" content="Projects by Aheri Halder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap">
 <style>
 /* One page for each work world (world.html#product or world.html#uiux).
    Same dark look as the main page; the world's colour (--acc) runs through the title, tags and buttons.
@@ -385,6 +385,63 @@ dialog.case.ed[data-theme="jhamela"]{--paper:#FFF8E6; --ink:#2A1638; --ink-2:#65
   --title-bg:#F2A71B; --title-fg:#2A1638}
 dialog.case.ed[data-theme="jhamela"] .cs-title{border-bottom:12px solid; border-image:linear-gradient(90deg, #C2185B 0 33.3%, #0F8B8D 33.3% 66.6%, #2A1638 66.6%) 12}
 
+/* ==========================================================================
+   EDITORIAL WORLD PAGES
+   Same paper, ink and type as the home page. Each project is a tile in its
+   own case study's colours and typeface (tile in THEMES in the script).
+   ========================================================================== */
+:root{
+  --bg:#F5F2EC; --bg-2:#EEE9E0; --card:#E7E1D6; --line:#D5CDBF; --fg:#1B1A17; --fg-2:#5F5A51;
+  --f-display:"Eczar", Georgia, serif; --f-body:"Hind", "Segoe UI", system-ui, sans-serif; --f-mono:"Hind", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+body::before, body::after{display:none}
+h1, h2, h3{text-transform:none; font-weight:600; line-height:1; letter-spacing:-.015em}
+:focus-visible{border-radius:0}
+.eyebrow{font:600 13px/1.3 var(--f-body); letter-spacing:.12em}
+.btn{border-radius:2px}
+.btn:hover{transform:none}
+.top{background:var(--bg); border-bottom:1px solid var(--fg); padding-top:calc(10px + env(safe-area-inset-top, 0px)); padding-bottom:10px}
+.back{background:none; border:0; border-radius:0; padding:.6em 0; text-decoration:underline; text-underline-offset:5px}
+.back:hover{transform:none}
+.switch{background:none; border:0; border-radius:0; padding:0; gap:2px}
+.switch a{border-radius:0; color:var(--fg-2)}
+.switch a i{border-radius:0}
+.switch a[aria-current="page"]{background:var(--fg); color:var(--bg)}
+.head{padding-block:44px 28px; margin-bottom:34px; border-bottom:2px solid var(--fg)}
+.head .eyebrow{color:var(--acc)}
+.head .eyebrow::before{border-radius:0}
+.head h1{font-size:clamp(56px, 10vw, 150px); line-height:.92; letter-spacing:-.035em}
+.head p{color:var(--fg-2)}
+.count{-webkit-text-stroke:0; color:var(--acc); font:600 clamp(60px, 8vw, 120px)/.85 var(--f-display)}
+.count small{font:600 13px/1.3 var(--f-body); letter-spacing:.12em; text-transform:uppercase}
+
+.tiles{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; padding-bottom:90px}
+@media (max-width:760px){ .tiles{grid-template-columns:1fr} }
+.wt{display:flex; flex-direction:column; border:0; padding:0; margin:0; text-align:left; cursor:pointer; background:var(--tb); color:var(--tf); font:inherit}
+.wt .ti{position:relative; display:block; aspect-ratio:16/10; overflow:hidden; background:rgba(0,0,0,.08)}
+.wt img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.16,.84,.2,1)}
+.wt:hover img, .wt:focus-visible img{transform:scale(1.03)}
+.wt .status{position:absolute; z-index:1; top:12px; left:12px; padding:.6em .8em; background:var(--tb); color:var(--tf); font:600 12px/1 var(--f-body); letter-spacing:.08em; text-transform:uppercase}
+.wt .tt{display:flex; flex-direction:column; gap:10px; flex:1; padding:20px 22px 22px}
+.wt .tk{font:600 12px/1.3 var(--f-body); letter-spacing:.12em; text-transform:uppercase; opacity:.78}
+.wt b{font-family:var(--tfont); font-weight:var(--tw); font-size:clamp(32px, 3.6vw, 50px); line-height:1; letter-spacing:var(--tls); text-transform:var(--tcase)}
+.wt p{opacity:.88; max-width:46ch; font-size:16.5px; line-height:1.5}
+.wt .go{margin-top:auto; padding-top:8px; font:700 15px/1 var(--f-body); text-decoration:underline; text-underline-offset:5px}
+/* a world with one project: picture beside the text */
+.tiles.solo{grid-template-columns:minmax(0,1fr)}
+.tiles.solo .wt{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.tiles.solo .wt .ti{aspect-ratio:auto; min-height:380px}
+.tiles.solo .wt .tt{padding:clamp(22px, 3vw, 40px); justify-content:center}
+@media (max-width:760px){ .tiles.solo .wt{display:flex} .tiles.solo .wt .ti{aspect-ratio:16/10; min-height:0} }
+
+.next{border-top:2px solid var(--fg)}
+.next .links a{border-radius:0; border:1.5px solid var(--fg)}
+.next .links a:hover{transform:none}
+.next .links a i{border-radius:0}
+footer{background:var(--bg); border-top:1px solid var(--fg)}
+dialog.case::backdrop{background:rgba(27,26,23,.55); backdrop-filter:none}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -452,26 +509,33 @@ const W = Object.assign({
   illustration: { name: "Digital Illustration", line: "" }
 }, ME.worlds || {});
 const WORLDS = {
-  product: { key: "industrial",  acc: "#2D6AF0", hi: "#5C8EFF", eyebrow: "World · Physical products", list: PROJECTS.filter(p => p.group !== "uiux" && p.group !== "electronics") },
-  uiux:    { key: "uiux",        acc: "#8B5CF6", hi: "#A98BFF", eyebrow: "World · Screens and services", list: PROJECTS.filter(p => p.group === "uiux") },
-  lab:     { key: "electronics", acc: "#10B981", hi: "#34D399", eyebrow: "World · Electronics and play", list: PROJECTS.filter(p => p.group === "electronics") }
+  product: { key: "industrial",  acc: "#A8461F", hi: "#A8461F", eyebrow: "World · Physical products", list: PROJECTS.filter(p => p.group !== "uiux" && p.group !== "electronics") },
+  uiux:    { key: "uiux",        acc: "#2B1D5C", hi: "#2B1D5C", eyebrow: "World · Screens and services", list: PROJECTS.filter(p => p.group === "uiux") },
+  lab:     { key: "electronics", acc: "#0F6E6F", hi: "#0F6E6F", eyebrow: "World · Electronics and play", list: PROJECTS.filter(p => p.group === "electronics") }
 };
 const LINKS = [
-  ["product", "#2D6AF0", W.industrial.name, "world.html#product"],
-  ["uiux", "#8B5CF6", W.uiux.name, "world.html#uiux"],
-  ["lab", "#10B981", W.electronics.name, "world.html#lab"],
-  ["ill", "#FF8FB1", W.illustration.name, "illustration.html"]
+  ["product", "#A8461F", W.industrial.name, "world.html#product"],
+  ["uiux", "#2B1D5C", W.uiux.name, "world.html#uiux"],
+  ["lab", "#0F6E6F", W.electronics.name, "world.html#lab"],
+  ["ill", "#E2A33B", W.illustration.name, "illustration.html"]
 ].filter(([k]) => k === "ill" || WORLDS[k].list.length);
 /* Project identities: accent colour and typefaces for each case study (the layout is in the CSS, by project id).
    A new project without its own entry uses the "default" look. */
 const THEMES = {
-  maathri:     { acc: "#A8461F", fonts: "family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700" },
-  grateo:      { acc: "#4F7326", fonts: "family=Khand:wght@500;600;700&family=Mukta:wght@400;500;700" },
-  posture:     { acc: "#1F5FA0", fonts: "family=Rajdhani:wght@500;600;700&family=Overpass:ital,wght@0,400;0,600;0,700;1,400" },
-  budgetbuddy: { acc: "#5B3FD1", fonts: "family=Baloo+2:wght@600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;1,400" },
-  firstfive:   { acc: "#D21F1F", fonts: "family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400" },
-  jhamela:     { acc: "#C2185B", fonts: "family=Yatra+One&family=Hind:wght@400;500;600;700" },
-  default:     { acc: "#A8461F", fonts: "family=Eczar:wght@600&family=Hind:wght@400;600;700" }
+  maathri:     { acc: "#A8461F", fonts: "family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700",
+                 tile: { bg: "#A8461F", fg: "#FBF2E6", font: '"Eczar", Georgia, serif' } },
+  grateo:      { acc: "#4F7326", fonts: "family=Khand:wght@500;600;700&family=Mukta:wght@400;500;700",
+                 tile: { bg: "#CFDB9C", fg: "#1E2318", font: '"Khand", "Arial Narrow", sans-serif', case: "uppercase", ls: "0" } },
+  posture:     { acc: "#1F5FA0", fonts: "family=Rajdhani:wght@500;600;700&family=Overpass:ital,wght@0,400;0,600;0,700;1,400",
+                 tile: { bg: "#16202B", fg: "#FFFFFF", font: '"Rajdhani", "Arial Narrow", sans-serif', w: 700, ls: "0" } },
+  budgetbuddy: { acc: "#5B3FD1", fonts: "family=Baloo+2:wght@600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;1,400",
+                 tile: { bg: "#2B1D5C", fg: "#FFD84D", font: '"Baloo 2", system-ui, sans-serif', w: 800 } },
+  firstfive:   { acc: "#D21F1F", fonts: "family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400",
+                 tile: { bg: "#D21F1F", fg: "#FFFFFF", font: '"Atkinson Hyperlegible", system-ui, sans-serif', w: 700 } },
+  jhamela:     { acc: "#C2185B", fonts: "family=Yatra+One&family=Hind:wght@400;500;600;700",
+                 tile: { bg: "#F2A71B", fg: "#2A1638", font: '"Yatra One", Georgia, serif', w: 400, ls: "0" } },
+  default:     { acc: "#A8461F", fonts: "family=Eczar:wght@600&family=Hind:wght@400;600;700",
+                 tile: { bg: "#1B1A17", fg: "#F5F2EC", font: '"Eczar", Georgia, serif' } }
 };
 const themeOf = p => THEMES[p.theme] ? p.theme : THEMES[p.id] ? p.id : "default";
 const fontsLoaded = new Set();
@@ -484,8 +548,10 @@ const splitName = n => { const w = String(n).split(" "); return w.length > 1 ? `
 $("#copyright").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
 $("#mail").href = mailto;
 
+// world.html#product opens a world; world.html#product/maathri also opens that project's case study
+const worldId = () => { const w = location.hash.slice(1).split("/")[0]; return WORLDS[w] ? w : "product"; };
 function render() {
-  const id = WORLDS[location.hash.slice(1)] ? location.hash.slice(1) : "product";
+  const id = worldId();
   const w = WORLDS[id], info = W[w.key];
   document.documentElement.style.setProperty("--acc", w.acc);
   document.documentElement.style.setProperty("--acc-hi", w.hi);
@@ -497,49 +563,16 @@ function render() {
   $("#line").textContent = info.line;
   $("#count").innerHTML = `${String(w.list.length).padStart(2, "0")}<small>${w.list.length === 1 ? "project" : "projects"}</small>`;
 
-  if (id === "product") {
-    $("#content").innerHTML = `<div class="grid">${w.list.map((p, i) => `
-      <button class="card rise" type="button" data-id="${esc(p.id)}" style="--d:${0.85 + i * 0.1}s">
-        <span class="pic">${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}<img src="${esc(p.img)}" alt="" loading="lazy"></span>
-        <span class="row"><h3>${esc(p.title)}</h3><span class="kind">${esc(p.kind)}</span></span>
-        <p>${esc(p.one)}</p>
-      </button>`).join("")}</div>`;
-  } else if (id === "lab") {
-    $("#content").innerHTML = `<div class="screens">${w.list.map((p, i) => `
-      <article class="srow rise" style="--d:${0.85 + i * 0.12}s">
-        <div class="stext">
-          <span class="tags"><span class="tag">${esc(p.kind)}</span>${p.status ? `<span class="tag ghost">${esc(p.status)}</span>` : ""}</span>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.one)}</p>
-          <ul>${(p.specs || []).slice(0, 4).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("")}</ul>
-          <button class="btn acc" type="button" data-id="${esc(p.id)}">View project →</button>
-        </div>
-        <button class="board" type="button" data-id="${esc(p.id)}" aria-label="Open ${esc(p.title)}">
-          <i class="pin tl"></i><i class="pin tr"></i><i class="pin bl"></i><i class="pin br"></i>
-          <img src="${esc(p.img)}" alt="" loading="lazy">
-          <span class="led" aria-hidden="true"></span>
-        </button>
-      </article>`).join("")}</div>`;
-  } else {
-    $("#content").innerHTML = `<div class="screens">${w.list.map((p, i) => `
-      <article class="srow rise" style="--d:${0.85 + i * 0.12}s">
-        <div class="stext">
-          <span class="tags"><span class="tag">${esc(p.kind)}</span>${p.status ? `<span class="tag ghost">${esc(p.status)}</span>` : ""}</span>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.one)}</p>
-          <ul>${(p.specs || []).slice(0, 3).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join("")}</ul>
-          <button class="btn acc" type="button" data-id="${esc(p.id)}">View case study →</button>
-        </div>
-        <button class="window" type="button" data-id="${esc(p.id)}" aria-label="Open ${esc(p.title)}">
-          <span class="wbar"><i></i><i></i><i></i><span>${esc(p.title.toLowerCase().replace(/\s+/g, ""))}.case-study</span></span>
-          <img src="${esc(p.img)}" alt="" loading="lazy">
-        </button>
-      </article>`).join("")}</div>`;
-  }
+  // every project is a tile in its own case study's colours and typeface
+  $("#content").innerHTML = `<div class="tiles${w.list.length === 1 ? " solo" : ""}">${w.list.map((p, i) => {
+    const t = THEMES[themeOf(p)].tile;
+    const st = `--tb:${t.bg};--tf:${t.fg};--tfont:${t.font};--tw:${t.w || 600};--tls:${t.ls || "-.015em"};--tcase:${t.case || "none"};--d:${0.85 + i * 0.1}s`;
+    return `<button class="wt rise" type="button" data-id="${esc(p.id)}" style='${st}'>
+        <span class="ti">${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}<img src="${esc(p.img)}" alt="" loading="lazy"></span>
+        <span class="tt"><span class="tk">${esc(p.kind)}</span><b>${esc(p.title)}</b><p>${esc(p.one)}</p><span class="go">Read the case study →</span></span>
+      </button>`;
+  }).join("")}</div>`;
   document.querySelectorAll("[data-id]").forEach(b => {
-    // each project's own colour shows on its buttons and hover label, before you even open it
-    const p = PROJECTS.find(x => x.id === b.dataset.id);
-    if (p) b.style.setProperty("--acc", THEMES[themeOf(p)].acc);
     b.addEventListener("click", () => openCase(b.dataset.id));
   });
   w.list.forEach(p => loadFonts(THEMES[themeOf(p)].fonts));
@@ -549,13 +582,14 @@ function render() {
 }
 addEventListener("hashchange", render);
 render();
+{ const pid = location.hash.slice(1).split("/")[1]; if (pid) setTimeout(() => openCase(decodeURIComponent(pid)), 0); }
 
 /* project details: a full case study */
 const dlg = $("#case");
 const pad2 = n => String(n).padStart(2, "0");
 function openCase(pid) {
   const p = PROJECTS.find(x => x.id === pid); if (!p) return;
-  const wid = WORLDS[location.hash.slice(1)] ? location.hash.slice(1) : "product";
+  const wid = worldId();
   const list = WORLDS[wid].list;
   const next = list[(list.findIndex(x => x.id === pid) + 1) % list.length];
   const story = p.story || [];

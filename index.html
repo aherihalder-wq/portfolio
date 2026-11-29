@@ -405,6 +405,20 @@ html.anim .pill{translate:0 0}
 .strip-track span{font:500 clamp(15px, 1.5vw, 18px)/1 var(--f-body); letter-spacing:.14em; text-transform:uppercase}
 .strip-track span::after{width:6px; height:6px; transform:none; border-radius:50%; background:var(--blue)}
 
+/* cover mosaic: every project in its own colour and typeface (set in COVER in the script) */
+.big{font-size:clamp(56px, 9.5vw, 150px)}
+.slot-a{width:clamp(180px, 19vw, 270px)}
+.cover{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:40px}
+@media (max-width:900px){ .cover{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px} }
+.tile{display:flex; flex-direction:column; text-decoration:none; background:var(--tb); color:var(--tf); overflow:hidden}
+.tile .ti{display:block; aspect-ratio:4/3; overflow:hidden; background:rgba(0,0,0,.08)}
+.tile img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.16,.84,.2,1)}
+.tile:hover img, .tile:focus-visible img{transform:scale(1.04)}
+.tile .tt{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 16px 16px}
+.tile b{font-family:var(--tfont); font-weight:var(--tw, 600); font-size:clamp(20px, 2vw, 28px); line-height:1.05; letter-spacing:var(--tls, -.01em); text-transform:var(--tcase, none)}
+.tile small{font:600 12px/1.25 var(--f-body); letter-spacing:.1em; text-transform:uppercase; opacity:.78; text-align:right}
+@media (max-width:560px){ .tile .tt{flex-direction:column; gap:4px; padding:10px 12px 12px} .tile small{text-align:left; font-size:10.5px} .tile b{font-size:19px} }
+
 /* section titles */
 section.block{padding-block:90px}
 .sec-title{font-size:clamp(48px, 7vw, 96px); padding-top:18px; border-top:2px solid var(--fg)}
@@ -519,6 +533,7 @@ footer{background:var(--bg)}
         </div>
         <div class="slot-a" id="slot-a"><div class="photo"><img id="hero-photo" src="" alt=""><span class="hi" aria-hidden="true">Hi</span></div></div>
       </div>
+      <nav class="cover" id="cover" aria-label="Projects"></nav>
       <div class="hero-foot">
         <p id="intro"></p>
         <div class="ctas">
@@ -671,6 +686,30 @@ $("#qr-slot").innerHTML = socials.filter(s => s.qr).map(s => `
     <span class="qr-t"><small>Scan to follow on ${esc(s.name)}</small><b>${esc(s.handle || "")}</b><span>Point your phone camera at the code, or tap to open.</span></span>
   </a>`).join("");
 $("#foot-links").innerHTML = [`<a href="${mailto}">Email</a>`, ...socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`)].join(" · ");
+
+/* ---- Cover mosaic: each project in the colours and typeface of its own case study ---- */
+const COVER = {
+  maathri:     { bg: "#A8461F", fg: "#FBF2E6", font: '"Eczar", Georgia, serif' },
+  grateo:      { bg: "#CFDB9C", fg: "#1E2318", font: '"Khand", "Arial Narrow", sans-serif', case: "uppercase", ls: "0", size: 1.2 },
+  posture:     { bg: "#16202B", fg: "#FFFFFF", font: '"Rajdhani", "Arial Narrow", sans-serif', w: 700, ls: "0" },
+  budgetbuddy: { bg: "#2B1D5C", fg: "#FFD84D", font: '"Baloo 2", system-ui, sans-serif', w: 800 },
+  firstfive:   { bg: "#D21F1F", fg: "#FFFFFF", font: '"Atkinson Hyperlegible", system-ui, sans-serif', w: 700 },
+  jhamela:     { bg: "#F2A71B", fg: "#2A1638", font: '"Yatra One", Georgia, serif', w: 400, ls: "0" }
+};
+{
+  const l = document.createElement("link"); l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Khand:wght@600&family=Rajdhani:wght@700&family=Baloo+2:wght@800&family=Atkinson+Hyperlegible:wght@700&family=Yatra+One&display=swap";
+  document.head.appendChild(l);
+}
+const worldOf = p => p.group === "uiux" ? "uiux" : p.group === "electronics" ? "lab" : "product";
+$("#cover").innerHTML = PROJECTS.map(p => {
+  const c = COVER[p.id] || { bg: "#1B1A17", fg: "#F5F2EC", font: "var(--f-display)" };
+  const style = `--tb:${c.bg};--tf:${c.fg};--tfont:${c.font};--tw:${c.w || 600};--tls:${c.ls || "-.01em"};--tcase:${c.case || "none"}`;
+  return `<a class="tile" href="world.html#${worldOf(p)}/${encodeURIComponent(p.id)}" style='${style}' data-cursor="Open">
+    <span class="ti"><img src="${esc(p.doorImg || p.img)}" alt="" loading="lazy"></span>
+    <span class="tt"><b style="${c.size ? `font-size:calc(clamp(20px, 2vw, 28px) * ${c.size})` : ""}">${esc(p.title)}</b><small>${esc(String(p.kind || "").split("·").pop().trim())}</small></span>
+  </a>`;
+}).join("");
 
 /* ---- What I do ---- */
 const BACK = ME.photoBack || (ME.services?.[0] || [])[2] || ME.photo;
@@ -832,6 +871,7 @@ $("#copy").addEventListener("click", () => {
   [[".hero-foot", 0], [".strip", 0], [".sec-intro", .1], [".about .lead", .05], [".about .text", .12], [".contact-list", .18],
    [".hire .eyebrow", 0], [".hire p", .15], [".hire-actions", .25]]
     .forEach(([sel, d]) => document.querySelectorAll(sel).forEach(el => { el.classList.add("reveal"); el.style.setProperty("--d", d + "s"); }));
+  document.querySelectorAll(".tile").forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", (0.5 + i * 0.07) + "s"); });
   document.querySelectorAll(".acc details, .door").forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", ((i % 4) * 0.1) + "s"); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
   document.querySelectorAll(".reveal, [data-split]").forEach(el => io.observe(el));
