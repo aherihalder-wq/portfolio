@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261130d";
+    var SITE_V = "20261130e";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -484,6 +484,11 @@ footer{background:var(--bg)}
 html.anim .big .ln i, html.anim [data-split] .ln i, html.anim .reveal, html.anim .name, html.anim .hero-sub, html.anim .tv-in, html.anim .pill{opacity:1; transform:none; translate:0 0; transition:none}
 .acc details p, .lan{animation:none}
 
+/* speed: no panels resizing on hover, no blurred glass */
+.door, .doors:hover .door, .doors .door:hover, .doors .door:focus-visible{flex-grow:1; transition:none}
+.id-hint, dialog.idc::backdrop{backdrop-filter:none}
+.id-hint{background:rgba(22,19,15,.88)}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -616,8 +621,8 @@ html.anim .big .ln i, html.anim [data-split] .ln i, html.anim .reveal, html.anim
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261130d"></script>
-<script src="icons.js?v=20261130d"></script>
+<script src="content.js?v=20261130e"></script>
+<script src="icons.js?v=20261130e"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -857,9 +862,14 @@ $("#copy").addEventListener("click", () => {
   const doors = [...document.querySelectorAll(".door")];
   doors.forEach((d, i) => d.style.setProperty("--i", i));
   const phoneDoors = matchMedia("(max-width:860px)");
+  let doorsFlat = true;
   function stackDoors() {
+    if (!phoneDoors.matches) {
+      if (!doorsFlat) { doors.forEach(d => { d.style.transform = ""; d.style.setProperty("--b", 1); }); doorsFlat = true; }
+      return;
+    }
+    doorsFlat = false;
     doors.forEach((d, i) => {
-      if (!phoneDoors.matches) { d.style.transform = ""; d.style.setProperty("--b", 1); return; }
       const next = doors[i + 1]; let prog = 0;
       if (next) { const top = d.getBoundingClientRect().top, nTop = next.getBoundingClientRect().top; prog = clamp(1 - (nTop - top) / d.offsetHeight, 0, 1); }
       d.style.transform = `scale(${(1 - prog * 0.1).toFixed(4)})`;
@@ -895,6 +905,6 @@ $("#copy").addEventListener("click", () => {
   });
 })();
 </script>
-<script src="cursor.js?v=20261130d"></script>
+<script src="cursor.js?v=20261130e"></script>
 </body>
 </html>

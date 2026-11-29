@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261130d";
+    var SITE_V = "20261130e";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -444,6 +444,14 @@ footer{background:var(--bg); border-top:1px solid var(--line)}
 .rise{animation:none}
 dialog.case[open]{animation:none}
 
+/* speed: no blurred glass, lighter shadows, no blinking light */
+.card .status, dialog.case::backdrop, .case-top{backdrop-filter:none}
+.card .status{background:rgba(0,0,0,.7)}
+dialog.case::backdrop{background:rgba(10,8,6,.82)}
+.window, .board{box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.board .led{animation:none}
+.window{transition:transform .3s ease}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -499,7 +507,7 @@ dialog.case[open]{animation:none}
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261130d"></script>
+<script src="content.js?v=20261130e"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -722,6 +730,6 @@ dlg.addEventListener("scroll", () => {
 $("#close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 </script>
-<script src="cursor.js?v=20261130d"></script>
+<script src="cursor.js?v=20261130e"></script>
 </body>
 </html>
