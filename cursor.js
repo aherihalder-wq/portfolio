@@ -64,13 +64,7 @@
     el.classList.toggle("hover", !!t);
   }, { passive: true });
   document.addEventListener("mouseleave", () => el.classList.add("gone"));
-  addEventListener("mousedown", () => {
-    el.classList.add("down");
-    const d = document.createElement("span"); d.className = "cx-drop";
-    d.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    document.body.appendChild(d); setTimeout(() => d.remove(), 650);
-  });
-  addEventListener("mouseup", () => el.classList.remove("down"));
+  // clicking does nothing extra: no squish, no ring, so a click feels instant
 
   (function loop() {
     // a modal window sits above everything, so hand back the normal cursor while one is open

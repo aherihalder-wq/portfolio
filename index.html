@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261130b";
+    var SITE_V = "20261130c";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -616,8 +616,8 @@ html.anim .big .ln i, html.anim [data-split] .ln i, html.anim .reveal, html.anim
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261130b"></script>
-<script src="icons.js?v=20261130b"></script>
+<script src="content.js?v=20261130c"></script>
+<script src="icons.js?v=20261130c"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -895,6 +895,6 @@ $("#copy").addEventListener("click", () => {
   });
 })();
 </script>
-<script src="cursor.js?v=20261130b"></script>
+<script src="cursor.js?v=20261130c"></script>
 </body>
 </html>
