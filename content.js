@@ -123,6 +123,7 @@ const ILLUSTRATIONS = [
    forWhom   who you are designing for            } shown in the highlighted
    why       why you chose this solution          } "1 · Problem & Design Thinking" panel
    process   [["Research", "..."], ["Ideate", "..."], ["Prototype", "..."], ["Test", "..."], ["Refine", "..."]]
+   note      a short handwritten note shown beside the title (optional)
    outcome   the final product in one or two sentences   } "2 · Design Process & Final Outcome" panel
    outcomeImg picture of the final product                }
    story     the case study, one block per step:
@@ -140,6 +141,7 @@ const PROJECTS = [
     title: "MAAThri",
     kind: "Product Design · Healthcare",
     one: "A foldable, tilting bed that helps pregnant women in rural India sleep safely on their left side.",
+    note: "₹2,000, folds flat, needs no electricity.",
     img: "assets/img/maathri.jpg",
     tags: ["Field research", "CAD", "Service system", "Costing"],
     team: "With Shreya Sawant",
@@ -283,6 +285,7 @@ const PROJECTS = [
     title: "GRATEO",
     kind: "Product Design · Kitchen",
     one: "A dry fruit slicer that grates in both twist directions, so a short back-and-forth twist replaces tiring full rotations.",
+    note: "Twist, grate, collect. No more full 360° turns!",
     img: "assets/img/grateo-wide.jpg",
     tags: ["User study", "Ergonomics", "Mechanism", "Sketching", "3D render"],
     team: "Solo project",
@@ -441,6 +444,7 @@ const PROJECTS = [
     title: "Posture Ergonomics",
     kind: "Product Design · Ergonomics",
     one: "An add-on back support that improves posture on the existing Learning Commons chairs.",
+    note: "We did not replace a single chair. We gave them a back.",
     img: "assets/img/posture.jpg",
     tags: ["Posture study", "Anthropometry", "Prototype"],
     team: "Group project",
@@ -530,6 +534,7 @@ const PROJECTS = [
     title: "Budget Buddy",
     kind: "UI/UX · Mobile app",
     one: "A money tracker for students that logs UPI payments automatically and remembers who owes you.",
+    note: "Buddy talks back in Hinglish too :)",
     img: "assets/img/budgetbuddy-dark.jpg",
     doorImg: "assets/img/budgetbuddy-door.jpg",     // picture on the UI/UX world door (your real phone screen)
     tags: ["UX research", "App design", "React Native"],
@@ -695,6 +700,7 @@ const PROJECTS = [
     title: "First Five Minutes",
     kind: "UI/UX · Service",
     one: "Helping untrained bystanders take the right first steps in a public cardiac emergency.",
+    note: "Still in progress: wireframes are next.",
     img: "assets/img/firstfive.jpg",
     tags: ["Research", "Personas", "Journey mapping", "IA"],
     team: "Solo project",
@@ -805,6 +811,7 @@ const PROJECTS = [
     title: "The Indian Jhamela",
     kind: "Interactive game · ESP32",
     one: "A board game about everyday Indian chaos, run by a tap-card station that hands out tasks.",
+    note: "103 tasks of pure chaos. Tap a card and good luck!",
     img: "assets/img/jhamela-poster.jpg",
     tags: ["ESP32", "NFC", "Illustration", "Game design"],
     team: "",

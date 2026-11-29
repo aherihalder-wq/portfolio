@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261116g";
+    var SITE_V = "20261129a";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -261,6 +261,130 @@ dialog.case::backdrop{background:rgba(5,6,10,.8); backdrop-filter:blur(4px)}
 .cs-next b{font:400 clamp(28px, 3vw, 40px)/1 var(--f-display); text-transform:uppercase; transition:color .2s}
 .cs-next:hover b{color:var(--acc-hi)}
 
+/* ==========================================================================
+   PROJECT IDENTITIES
+   Each case study is laid out like a printed magazine spread: plain rules,
+   no cards or pills, its own typefaces (all from Indian type foundries or
+   chosen for the project's purpose) and one signature move per project.
+   Colours and fonts per project: THEMES in the script. Layout: below, by
+   data-theme (the project id).
+   ========================================================================== */
+dialog.case.ed{
+  color-scheme:light;
+  --paper:#F7F5F0; --ink:#1B1B1B; --ink-2:#5D5A55; --soft:#E2DDD3;
+  --f-head:"Eczar", Georgia, serif; --f-text:"Hind", system-ui, sans-serif; --f-lead:var(--f-text);
+  --head-w:600; --head-case:none; --head-track:-.01em;
+  --title-bg:transparent; --title-fg:var(--ink);
+  --pad-x:clamp(18px, 5vw, 64px);
+  --bg-2:var(--paper); --fg:var(--ink); --fg-2:var(--ink-2); --card:transparent; --line:var(--soft);
+  --f-display:var(--f-head); --f-body:var(--f-text); --acc-hi:var(--acc);
+  background:var(--paper); color:var(--ink); border:0; border-radius:0; font-family:var(--f-text);
+}
+dialog.case.ed ::selection{background:color-mix(in srgb, var(--acc) 25%, transparent)}
+dialog.case.ed :is(h2, h3){font-family:var(--f-head); font-weight:var(--head-w); text-transform:var(--head-case); letter-spacing:var(--head-track); line-height:1.02}
+dialog.case.ed .case-body{padding-top:0; gap:48px}
+
+/* top bar: plain text, a single rule */
+dialog.case.ed .case-top{background:var(--paper); backdrop-filter:none; border-bottom:1px solid var(--ink); padding:12px var(--pad-x)}
+dialog.case.ed .case-top .eyebrow{font:600 14px/1.2 var(--f-text); letter-spacing:0; text-transform:none; color:var(--ink-2)}
+dialog.case.ed .x{border:0; border-radius:0; padding:.4em 0; font:600 14px/1 var(--f-text); text-decoration:underline; text-underline-offset:4px}
+
+/* title: a full-width band */
+dialog.case.ed .cs-title{margin-inline:calc(var(--pad-x) * -1); padding:clamp(44px, 8vw, 110px) var(--pad-x) clamp(30px, 4vw, 52px); background:var(--title-bg); color:var(--title-fg)}
+dialog.case.ed .cs-title h2{font-size:clamp(52px, 9vw, 136px); line-height:.95}
+dialog.case.ed .cs-title .one{color:inherit; opacity:.82; font:400 clamp(18px, 1.9vw, 23px)/1.45 var(--f-lead); max-width:42ch; margin-top:22px}
+dialog.case.ed .cs-note{display:block; margin-top:14px; font:italic 400 16px/1.4 var(--f-text); opacity:.7; max-width:46ch}
+
+/* labels, links, buttons */
+dialog.case.ed :is(.kp-label, .cs-toc span, .specs dt, .kp-head small, .cs-next small){font:700 13px/1.3 var(--f-text); letter-spacing:.04em; text-transform:uppercase; color:var(--ink-2)}
+dialog.case.ed .kp-label{color:var(--acc)}
+dialog.case.ed .kp-label i, dialog.case.ed .cs-start, dialog.case.ed .cs-detail{display:none}
+dialog.case.ed .btn{border:0; border-bottom:2px solid currentColor; border-radius:0; padding:.35em 0; color:var(--ink); background:none; font:700 15px/1.2 var(--f-text)}
+dialog.case.ed .btn.acc{background:var(--acc); color:#fff; border:0; border-radius:2px; padding:.85em 1.3em}
+dialog.case.ed .btn:hover{transform:none; opacity:.85}
+dialog.case.ed .cs-toc{gap:8px 20px; border-top:0; padding-top:0}
+dialog.case.ed .cs-toc a{border:0; border-radius:0; padding:0; color:var(--ink); font:500 15px/1.4 var(--f-text); text-decoration:underline; text-decoration-color:var(--soft); text-underline-offset:4px; text-decoration-thickness:2px}
+dialog.case.ed .cs-toc a:hover{text-decoration-color:var(--acc)}
+
+/* the two summary columns */
+dialog.case.ed .cs-key{gap:0; margin-top:0; border-top:2px solid var(--ink); border-bottom:1px solid var(--soft)}
+dialog.case.ed .kp{background:none; border:0; border-radius:0; box-shadow:none; padding:28px clamp(20px, 3vw, 40px) 24px 0; transform:none}
+dialog.case.ed .kp + .kp{border-left:1px solid var(--soft); padding:28px 0 24px clamp(20px, 3vw, 40px)}
+@media (max-width:980px){ dialog.case.ed .kp, dialog.case.ed .kp + .kp{padding:26px 0; border-left:0} dialog.case.ed .kp + .kp{border-top:1px solid var(--soft)} }
+dialog.case.ed .kp-head{align-items:baseline; margin-bottom:18px}
+dialog.case.ed .kp-no{width:auto; height:auto; background:none; border-radius:0; color:var(--acc); font:var(--head-w) 44px/1 var(--f-head)}
+dialog.case.ed .kp-head h3{font-size:clamp(24px, 2.4vw, 32px)}
+dialog.case.ed .kp-row{border-top:0; padding:10px 0 12px}
+dialog.case.ed .kp-row.big p{font:500 clamp(18px, 1.6vw, 21px)/1.45 var(--f-lead)}
+dialog.case.ed .steps li{grid-template-columns:110px minmax(0,1fr); padding:10px 0; border-top:1px solid var(--soft)}
+dialog.case.ed .steps li::before, dialog.case.ed .steps li::after{display:none}
+dialog.case.ed .steps b{font:var(--head-w) 17px/1.25 var(--f-head); text-transform:var(--head-case); letter-spacing:0}
+dialog.case.ed .steps span{color:var(--ink-2)}
+dialog.case.ed .kp-out img{border:0; border-radius:0}
+
+/* facts, pictures, sections */
+dialog.case.ed .specs{gap:0 24px; border-top:1px solid var(--ink)}
+dialog.case.ed .specs div{background:none; border-radius:0; padding:14px 0; border-bottom:1px solid var(--soft)}
+dialog.case.ed .specs dd{font:var(--head-w) 19px/1.25 var(--f-head)}
+dialog.case.ed .cs-hero{border-radius:0; background:none}
+dialog.case.ed .cs-hero img{max-height:82vh}
+dialog.case.ed .cs-overview{font:400 clamp(20px, 2vw, 26px)/1.5 var(--f-lead); max-width:52ch}
+dialog.case.ed .cs-sec{border-top:2px solid var(--ink); padding-top:28px}
+dialog.case.ed .cs-num{color:var(--acc); -webkit-text-stroke:0; font:var(--head-w) clamp(34px, 3.6vw, 48px)/1 var(--f-head)}
+dialog.case.ed .cs-label h3{font-size:clamp(24px, 2.4vw, 32px); margin-top:6px}
+dialog.case.ed .cs-content > p{color:var(--ink); font-size:17.5px}
+dialog.case.ed .cs-points{gap:0}
+dialog.case.ed .cs-points li{background:none; border-radius:0; padding:10px 0 10px 22px; border-top:1px solid var(--soft)}
+dialog.case.ed .cs-points li::before{left:0; top:19px; width:8px; height:8px; border-radius:0; background:var(--acc)}
+dialog.case.ed .cs-imgs{gap:10px}
+dialog.case.ed .cs-imgs a{border:0; border-radius:0; background:none}
+dialog.case.ed .cs-imgs a:hover img{transform:none}
+dialog.case.ed .cs-cap{font:italic 400 14px/1.4 var(--f-text); color:var(--ink-2)}
+dialog.case.ed :is(.cs-video, .cs-proto){background:none; border:0; border-top:2px solid var(--ink); border-radius:0; box-shadow:none; padding:28px 0 0}
+dialog.case.ed .cs-frame{border-radius:0}
+dialog.case.ed .pt-tabs button{border-radius:2px; border-color:var(--soft); color:var(--ink-2); font-family:var(--f-text)}
+dialog.case.ed .pt-tabs button[aria-selected="true"]{color:#fff}
+dialog.case.ed .cs-end{border-top:2px solid var(--ink)}
+dialog.case.ed .cs-next b{font:var(--head-w) clamp(26px, 3vw, 40px)/1.05 var(--f-head); text-transform:var(--head-case)}
+
+/* ---- MAAThri: Eczar and Hind; a terracotta band like a cotton saree border */
+dialog.case.ed[data-theme="maathri"]{--paper:#FAF6EF; --ink:#2B1E17; --ink-2:#6E5B4F; --soft:#E8DCCB;
+  --f-head:"Eczar", Georgia, serif; --f-text:"Hind", system-ui, sans-serif; --head-w:600; --title-bg:#A8461F; --title-fg:#FBF2E6}
+dialog.case.ed[data-theme="maathri"] .cs-title{border-bottom:10px solid #2E3A6B}
+
+/* ---- GRATEO: Khand and Mukta; huge condensed capitals, like a label on a kitchen tin */
+dialog.case.ed[data-theme="grateo"]{--paper:#F3EFE4; --ink:#1E2318; --ink-2:#575C4C; --soft:#DAD4C2;
+  --f-head:"Khand", "Arial Narrow", sans-serif; --f-text:"Mukta", system-ui, sans-serif; --head-w:600; --head-case:uppercase; --head-track:.005em;
+  --title-bg:#CFDB9C; --title-fg:#1E2318}
+dialog.case.ed[data-theme="grateo"] .cs-title h2{font-size:clamp(96px, 19vw, 260px); line-height:.82; margin-left:-.04em}
+dialog.case.ed[data-theme="grateo"] .kp-head h3, dialog.case.ed[data-theme="grateo"] .cs-label h3{font-size:clamp(28px, 2.8vw, 38px)}
+
+/* ---- Posture Ergonomics: Rajdhani and Overpass; a measured column grid behind the title */
+dialog.case.ed[data-theme="posture"]{--paper:#FFFFFF; --ink:#16202B; --ink-2:#55606C; --soft:#DCE3EA;
+  --f-head:"Rajdhani", "Arial Narrow", sans-serif; --f-text:"Overpass", system-ui, sans-serif; --head-w:700; --head-track:0;
+  --title-bg:repeating-linear-gradient(90deg, #DCE3EA 0 1px, #0000 1px calc(100% / 12)) #F4F7FA}
+dialog.case.ed[data-theme="posture"] .cs-title{border-bottom:4px solid var(--acc)}
+dialog.case.ed[data-theme="posture"] .specs{border:1px solid var(--ink); gap:0}
+dialog.case.ed[data-theme="posture"] .specs div{padding:12px 14px; border:0; border-right:1px solid var(--soft)}
+
+/* ---- Budget Buddy: Baloo 2 and Mulish; the app's own night purple */
+dialog.case.ed[data-theme="budgetbuddy"]{--paper:#FBFAFF; --ink:#1D1440; --ink-2:#5C5478; --soft:#E3DEF3;
+  --f-head:"Baloo 2", system-ui, sans-serif; --f-text:"Mulish", system-ui, sans-serif; --head-w:800; --head-track:-.015em;
+  --title-bg:#2B1D5C; --title-fg:#FFFFFF}
+dialog.case.ed[data-theme="budgetbuddy"] .cs-title h2{color:#FFD84D}
+
+/* ---- First Five Minutes: Atkinson Hyperlegible (made for people who need to read fast); emergency red */
+dialog.case.ed[data-theme="firstfive"]{--paper:#FFFFFF; --ink:#111111; --ink-2:#555555; --soft:#E6E6E6;
+  --f-head:"Atkinson Hyperlegible", system-ui, sans-serif; --f-text:"Atkinson Hyperlegible", system-ui, sans-serif; --head-w:700; --head-track:-.02em;
+  --title-bg:#D21F1F; --title-fg:#FFFFFF}
+dialog.case.ed[data-theme="firstfive"] .cs-num{display:inline-block; background:var(--acc); color:#fff; padding:.08em .22em .02em}
+
+/* ---- The Indian Jhamela: Yatra One (hand-painted shop-sign letters) and Hind; marigold */
+dialog.case.ed[data-theme="jhamela"]{--paper:#FFF8E6; --ink:#2A1638; --ink-2:#654C70; --soft:#F0DDB0;
+  --f-head:"Yatra One", Georgia, serif; --f-text:"Hind", system-ui, sans-serif; --head-w:400; --head-track:0;
+  --title-bg:#F2A71B; --title-fg:#2A1638}
+dialog.case.ed[data-theme="jhamela"] .cs-title{border-bottom:12px solid; border-image:linear-gradient(90deg, #C2185B 0 33.3%, #0F8B8D 33.3% 66.6%, #2A1638 66.6%) 12}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -316,7 +440,7 @@ dialog.case::backdrop{background:rgba(5,6,10,.8); backdrop-filter:blur(4px)}
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261116g"></script>
+<script src="content.js?v=20261129a"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -338,6 +462,24 @@ const LINKS = [
   ["lab", "#10B981", W.electronics.name, "world.html#lab"],
   ["ill", "#FF8FB1", W.illustration.name, "illustration.html"]
 ].filter(([k]) => k === "ill" || WORLDS[k].list.length);
+/* Project identities: accent colour and typefaces for each case study (the layout is in the CSS, by project id).
+   A new project without its own entry uses the "default" look. */
+const THEMES = {
+  maathri:     { acc: "#A8461F", fonts: "family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700" },
+  grateo:      { acc: "#4F7326", fonts: "family=Khand:wght@500;600;700&family=Mukta:wght@400;500;700" },
+  posture:     { acc: "#1F5FA0", fonts: "family=Rajdhani:wght@500;600;700&family=Overpass:ital,wght@0,400;0,600;0,700;1,400" },
+  budgetbuddy: { acc: "#5B3FD1", fonts: "family=Baloo+2:wght@600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;1,400" },
+  firstfive:   { acc: "#D21F1F", fonts: "family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400" },
+  jhamela:     { acc: "#C2185B", fonts: "family=Yatra+One&family=Hind:wght@400;500;600;700" },
+  default:     { acc: "#A8461F", fonts: "family=Eczar:wght@600&family=Hind:wght@400;600;700" }
+};
+const themeOf = p => THEMES[p.theme] ? p.theme : THEMES[p.id] ? p.id : "default";
+const fontsLoaded = new Set();
+function loadFonts(q) {
+  if (!q || fontsLoaded.has(q)) return; fontsLoaded.add(q);
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?" + q + "&display=swap";
+  document.head.appendChild(l);
+}
 const splitName = n => { const w = String(n).split(" "); return w.length > 1 ? `${esc(w.slice(0, -1).join(" "))} <span>${esc(w.at(-1))}</span>` : esc(n); };
 $("#copyright").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
 $("#mail").href = mailto;
@@ -394,7 +536,13 @@ function render() {
         </button>
       </article>`).join("")}</div>`;
   }
-  document.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => openCase(b.dataset.id)));
+  document.querySelectorAll("[data-id]").forEach(b => {
+    // each project's own colour shows on its buttons and hover label, before you even open it
+    const p = PROJECTS.find(x => x.id === b.dataset.id);
+    if (p) b.style.setProperty("--acc", THEMES[themeOf(p)].acc);
+    b.addEventListener("click", () => openCase(b.dataset.id));
+  });
+  w.list.forEach(p => loadFonts(THEMES[themeOf(p)].fonts));
 
   $("#others").innerHTML = LINKS.filter(([k]) => k !== id).map(([k, c, name, href]) => `<a href="${href}" style="--c:${c}"><i></i>${esc(name)}</a>`).join("");
   scrollTo(0, 0);
@@ -416,9 +564,15 @@ function openCase(pid) {
     return '<div class="cs-imgs ' + (big || n === 1 ? "one" : n % 2 ? "odd" : "") + '">' +
       arr.map(src => '<a href="' + esc(src) + '" target="_blank" rel="noopener" data-cursor="Zoom"><img src="' + esc(src) + '" alt="" loading="lazy"></a>').join("") + '</div>';
   };
+  const th = themeOf(p);
+  loadFonts(THEMES[th].fonts);
+  dlg.classList.add("ed");
+  dlg.dataset.theme = th;
+  dlg.style.setProperty("--acc", THEMES[th].acc);
   $("#case-kind").textContent = p.kind + (p.status ? " · " + p.status : "");
   let h = "";
-  h += '<div class="cs-title"><h2 id="case-title">' + esc(p.title) + '</h2><p class="one">' + esc(p.one) + '</p></div>';
+  h += '<div class="cs-title"><h2 id="case-title">' + esc(p.title) + '</h2><p class="one">' + esc(p.one) + '</p>' +
+       (p.note ? '<p class="cs-note">' + esc(p.note) + '</p>' : "") + '</div>';
   // ---- the two key panels: how I think, and what I delivered
   const proc = p.process || [];
   if (p.problem || p.forWhom || p.why || proc.length || p.outcome) {
@@ -509,6 +663,6 @@ dlg.addEventListener("scroll", () => {
 $("#close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 </script>
-<script src="cursor.js?v=20261116g"></script>
+<script src="cursor.js?v=20261129a"></script>
 </body>
 </html>
