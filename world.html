@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261129a";
+    var SITE_V = "20261130a";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -328,7 +328,10 @@ dialog.case.ed .specs div{background:none; border-radius:0; padding:14px 0; bord
 dialog.case.ed .specs dd{font:var(--head-w) 19px/1.25 var(--f-head)}
 dialog.case.ed .cs-hero{border-radius:0; background:none}
 dialog.case.ed .cs-hero img{max-height:82vh}
-dialog.case.ed .cs-overview{font:400 clamp(20px, 2vw, 26px)/1.5 var(--f-lead); max-width:52ch}
+dialog.case.ed .cs-overview{font:400 clamp(20px, 2vw, 26px)/1.5 var(--f-lead); max-width:none}
+/* text runs the full width of its column everywhere in a case study (no half-empty rows) */
+dialog.case.ed .cs-intro{grid-template-columns:1fr}
+dialog.case.ed :is(.cs-title .one, .cs-note, .cs-content > p, .cs-video-head p, .pt-text > p, .kp-row p){max-width:none}
 dialog.case.ed .cs-sec{border-top:2px solid var(--ink); padding-top:28px}
 dialog.case.ed .cs-num{color:var(--acc); -webkit-text-stroke:0; font:var(--head-w) clamp(34px, 3.6vw, 48px)/1 var(--f-head)}
 dialog.case.ed .cs-label h3{font-size:clamp(24px, 2.4vw, 32px); margin-top:6px}
@@ -491,7 +494,7 @@ footer{background:var(--bg); border-top:1px solid var(--line)}
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261129a"></script>
+<script src="content.js?v=20261130a"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -714,6 +717,6 @@ dlg.addEventListener("scroll", () => {
 $("#close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 </script>
-<script src="cursor.js?v=20261129a"></script>
+<script src="cursor.js?v=20261130a"></script>
 </body>
 </html>
