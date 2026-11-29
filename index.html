@@ -23,7 +23,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: huge condensed words beside a photo card; the card travels down and flips into "What I do";
    then About me, then three "worlds" (doors). Each door opens that world on its own page.
@@ -354,6 +354,131 @@ html.anim [data-split].in .ln i{transform:none; transition:transform 1.1s cubic-
 .warp{position:fixed; z-index:200; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; pointer-events:none; transform:scale(0); transition:transform .8s cubic-bezier(.7,0,.3,1)}
 .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--fg); color:var(--bg); padding:.75em 1.2em; border-radius:999px; font-weight:700; z-index:120}
 
+/* ==========================================================================
+   EDITORIAL COVER
+   The home page in the same language as the case studies: warm paper, black
+   ink, one terracotta accent, Eczar headings and Hind text, thin rules and
+   flat colour blocks. No glows, glass, pills or glossy icons.
+   ========================================================================== */
+:root{
+  --bg:#F5F2EC; --bg-2:#EEE9E0; --card:#E7E1D6; --line:#D5CDBF;
+  --fg:#1B1A17; --fg-2:#5F5A51;
+  --blue:#A8461F; --blue-hi:#8A3816;
+  --f-display:"Eczar", Georgia, serif;
+  --f-body:"Hind", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"Hind", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+body::after{display:none}
+h1, h2, h3{text-transform:none; font-weight:600; line-height:1; letter-spacing:-.015em}
+:focus-visible{border-radius:0}
+.eyebrow{font:600 13px/1.3 var(--f-body); letter-spacing:.12em}
+.btn{border-radius:2px; border-width:1.5px}
+.btn:hover{transform:none}
+.btn.blue{color:#FFF8F0}
+
+/* top bar: a flat masthead instead of a floating pill */
+.pill{left:0; right:0; transform:none; width:auto; max-width:none; top:0; border-radius:0; padding:10px var(--gr) 10px var(--gl); justify-content:flex-end; gap:18px;
+  background:color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter:none; border:0; border-bottom:1px solid var(--fg); box-shadow:none}
+.pill img{width:30px; height:30px; margin-right:auto}
+.pill .status{font-size:14px; font-weight:500; color:var(--fg-2)}
+.pill .dot{background:#2F8A4E; animation:none}
+.pill nav a{border-radius:0; color:var(--fg)}
+.pill nav a:hover{background:none; text-decoration:underline; text-underline-offset:4px}
+html.anim .pill{translate:0 0}
+
+/* hero: a magazine cover */
+.hero{padding-top:96px}
+.hero-grid{border-top:3px solid var(--fg); padding-top:22px; align-items:end}
+.hero .name{font:600 15px/1 var(--f-body); letter-spacing:.14em; color:var(--fg)}
+.big{text-transform:none; font-weight:600; line-height:.88; letter-spacing:-.035em; font-size:clamp(64px, 12.5vw, 196px); margin-top:18px}
+.big .ln:nth-child(2){padding-left:0}
+.big .ln.blue{color:var(--blue)}
+.hero-sub{font:400 clamp(19px, 1.9vw, 25px)/1.4 var(--f-body); color:var(--fg-2); max-width:30ch}
+.photo, .slot-b{transform:none; border-radius:0}
+.photo > img, .face{border-radius:0; box-shadow:none}
+.hi{display:none}
+.slot-a{width:clamp(220px, 25vw, 340px)}
+.hero-foot{border-top:1px solid var(--line); padding-top:22px; margin-top:36px}
+.hero-foot p{font-size:18px}
+.strip{background:var(--fg); color:var(--bg); border:0; padding-block:13px; margin-top:52px}
+.strip-track span{font:500 clamp(15px, 1.5vw, 18px)/1 var(--f-body); letter-spacing:.14em; text-transform:uppercase}
+.strip-track span::after{width:6px; height:6px; transform:none; border-radius:50%; background:var(--blue)}
+
+/* section titles */
+section.block{padding-block:90px}
+.sec-title{font-size:clamp(48px, 7vw, 96px); padding-top:18px; border-top:2px solid var(--fg)}
+#about .sec-title{border-top:0; padding-top:0}
+
+/* what I do */
+.acc details{border-color:var(--line)}
+.acc summary{font:600 clamp(22px, 2.4vw, 30px)/1.1 var(--f-display); letter-spacing:-.01em; text-transform:none}
+.acc summary i{border-radius:0; border:0; width:auto; font-size:26px; color:var(--blue)}
+.acc details[open] summary i{background:none}
+.acc details p{color:var(--fg-2)}
+
+/* about */
+.about{border-top:2px solid var(--fg); padding-top:18px}
+.about .lead{font:500 clamp(21px, 2.3vw, 27px)/1.4 var(--f-display)}
+.about-photo{border-radius:0}
+.about-photo:hover{transform:none}
+.id-hint{border-radius:2px; animation:none}
+.contact-list{gap:0 24px}
+.contact{border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:12px 0}
+.contact:hover{background:none; transform:none; border-color:var(--fg)}
+.contact .ci{background:none; width:24px; color:var(--blue)}
+.contact .ct small{font:600 12px/1 var(--f-body); letter-spacing:.1em}
+.qr-card{background:none; color:var(--fg); border:1px solid var(--fg); border-radius:0; box-shadow:none}
+.qr-card:hover{transform:none}
+.qr-card img{border-radius:0; box-shadow:none; border:1px solid var(--line)}
+.qr-t small{font:600 12px/1.2 var(--f-body); letter-spacing:.1em}
+.qr-t b{font:600 clamp(22px, 2.4vw, 28px)/1 var(--f-display)}
+
+/* worlds: flat colour panels in each world's colour */
+.door{border-radius:0}
+.door::after{background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.42) 100%)}
+.door.product{background:#A8461F}
+.door.uiux{background:#2B1D5C}
+.door.elec{background:#0F6E6F}
+.door.ill{background:#E2A33B; color:#1B1A17}
+.door.ill::after{background:none}
+.door.ill .door-top{color:rgba(27,26,23,.75)}
+.door.ill .door-bot p{color:rgba(27,26,23,.85)}
+.door.ill .door-bot h3{text-shadow:none}
+.door.ill .enter{background:#1B1A17; color:#F5F2EC}
+.door .orb{display:none}
+.door-top{font:600 13px/1.3 var(--f-body); letter-spacing:.12em}
+.fan img{border-radius:0; box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.door-bot h3{text-shadow:none; font-size:clamp(30px, 3.2vw, 48px)}
+.door .enter{border-radius:2px}
+
+/* toolkit: plain icon tiles, no gloss */
+.dock-wrap{justify-content:flex-start; padding-top:0; margin-top:36px}
+.dock{background:none; border:0; border-radius:0; padding:0; box-shadow:none; backdrop-filter:none; justify-content:flex-start}
+.tool{border-radius:14px; box-shadow:none}
+.tool::before, .tool::after{display:none}
+.tool svg, .tool img{filter:none}
+
+/* hire: a black closing page */
+.hire{background:var(--fg); color:var(--bg)}
+.hire .eyebrow{color:color-mix(in srgb, var(--bg) 70%, transparent)}
+.hire h2{font-size:clamp(60px, 11vw, 168px); line-height:.92; letter-spacing:-.035em}
+.hire h2 + p{color:color-mix(in srgb, var(--bg) 82%, transparent)}
+.hire .btn.dark{background:var(--blue); border-color:var(--blue); color:#FFF8F0}
+.mail{font:500 16px/1 var(--f-body)}
+.mail .addr{border:0; border-bottom:1.5px solid color-mix(in srgb, var(--bg) 55%, transparent); border-radius:0; padding:.5em 0}
+.copy{border-radius:2px; background:color-mix(in srgb, var(--bg) 14%, transparent); color:var(--bg)}
+footer{background:var(--bg)}
+
+/* resume ID card: same ink and terracotta */
+.strap{background:repeating-linear-gradient(90deg, #1B1A17 0 6px, #2E2C28 6px 8px)}
+.id-top{background:#A8461F}
+.id-top::after{display:none}
+.idf{border-radius:10px}
+.id-role, .bk h5, .en-t em, .id-rows a:hover b{color:#A8461F}
+.en{border-left-color:#A8461F}
+.id-actions .btn{color:#fff}
+
 /* touch screens (phones and iPads): comfortable tap areas for small links and buttons */
 @media (pointer:coarse){
   .pill .hire{min-height:40px}
@@ -573,22 +698,22 @@ const fan = list => { const [a, b, c] = list; const order = [[b, "l"], [c, "r"],
   return `<span class="fan" aria-hidden="true">${order.map(([p, pos]) => `<img class="${pos}" src="${esc(p.doorImg || p.img)}" alt="" loading="lazy">`).join("")}</span>`; };
 const count = (n, w) => `${n} ${n === 1 ? w : w + "s"}`;
 $("#doors").innerHTML = `
-  <a class="door product" href="world.html#product" data-portal="#2D6AF0">
+  <a class="door product" href="world.html#product" data-portal="#A8461F">
     <span class="door-top"><span>World</span><span>${count(productP.length, "project")}</span></span>
     ${fan(productP)}
     <span class="door-bot"><h3>${esc(W.industrial.name)}</h3><p>${esc(W.industrial.line)}</p><span class="enter">Enter <b aria-hidden="true">→</b></span></span>
   </a>
-  <a class="door uiux" href="world.html#uiux" data-portal="#8B5CF6">
+  <a class="door uiux" href="world.html#uiux" data-portal="#2B1D5C">
     <span class="door-top"><span>World</span><span>${count(uiuxP.length, "project")}</span></span>
     ${fan(uiuxP)}
     <span class="door-bot"><h3>${esc(W.uiux.name)}</h3><p>${esc(W.uiux.line)}</p><span class="enter">Enter <b aria-hidden="true">→</b></span></span>
   </a>
-  ${elecP.length ? `<a class="door elec" href="world.html#lab" data-portal="#10B981">
+  ${elecP.length ? `<a class="door elec" href="world.html#lab" data-portal="#0F6E6F">
     <span class="door-top"><span>World</span><span>${count(elecP.length, "project")}</span></span>
     ${fan(elecP)}
     <span class="door-bot"><h3>${esc(W.electronics.name)}</h3><p>${esc(W.electronics.line)}</p><span class="enter">Enter <b aria-hidden="true">→</b></span></span>
   </a>` : ""}
-  <a class="door ill" href="illustration.html" data-portal="radial-gradient(circle, #FFE3CF 0%, #F3D6FF 55%, #C9C3FF 100%)">
+  <a class="door ill" href="illustration.html" data-portal="#E2A33B">
     <span class="orb" aria-hidden="true"></span>
     <span class="door-top"><span>Another world</span><span>${ILL.length ? count(ILL.length, "piece") : "Coming soon"}</span></span>
     <span class="door-bot"><h3>${esc(W.illustration.name)}</h3><p>${esc(W.illustration.line)}</p><span class="enter">Step in <b aria-hidden="true">→</b></span></span>
@@ -720,12 +845,12 @@ $("#copy").addEventListener("click", () => {
   const phoneHero = matchMedia("(max-width:760px)");
   function placeCard() {
     if (phoneHero.matches) return;            // phones: the photo stays put (see CSS)
-    const A = anchor(slotA, 3), B = anchor(slotB, -3);
+    const A = anchor(slotA, 0), B = anchor(slotB, 0);   // the card sits straight at both ends
     const end = Math.max(1, B.cy - innerHeight / 2);
     const p = clamp(scrollY / end, 0, 1), e = ease(p);
     const cx = lerp(A.cx, B.cx, e), cy = lerp(A.cy, B.cy, e) + Math.sin(p * Math.PI) * -40;
     const w = lerp(A.w, B.w, e), h = lerp(A.h, B.h, e);
-    const rot = lerp(A.rot, B.rot, e) + Math.sin(p * Math.PI) * -8;
+    const rot = lerp(A.rot, B.rot, e) + Math.sin(p * Math.PI) * -3;
     traveler.style.width = w + "px"; traveler.style.height = h + "px";
     traveler.style.transform = `translate3d(${cx - w / 2}px, ${cy - h / 2}px, 0) rotate(${rot}deg)`;
     flipAngle = 180 * smooth(0.1, 0.85, p);
