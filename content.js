@@ -692,6 +692,146 @@ const PROJECTS = [
     ]
   },
 
+  /* ---------------------------------------------------------------- Kestrowe Roofing */
+  {
+    id: "kestrowe",
+    group: "uiux",
+    status: "",
+    title: "Kestrowe Roofing",
+    kind: "UI/UX · Brand and mobile website",
+    one: "A roofing website that gets a homeowner with a leaking ceiling to a phone call, and everyone else to a free quote.",
+    note: "Concept project for a fictional client.",
+    img: "assets/img/kestrowe.jpg",
+    doorImg: "assets/img/kestrowe-door.jpg",
+    tags: ["Brand identity", "Mobile web", "User flows"],
+    team: "Solo project",
+    specs: [
+      ["Visitor types", "3"],
+      ["Quote flow", "3 steps"],
+      ["Homepage versions", "3"],
+      ["Type", "Concept project"]
+    ],
+    overview: "Kestrowe is a fictional family-run roofing company in Hamilton and Niagara, Ontario. Working from a written brief, I designed its logo, colours, mobile homepage and free-quote flow. The site has one job: help people who need to trust a roofer quickly to call or ask for a quote.",
+    problem: "Three people land on the same page: one has water coming through the ceiling, one is comparing quotes, and one needs proof of insurance. How can one homepage give each of them the right next step?",
+    // 1 · Problem & Design Thinking
+    forWhom: "A homeowner with an active leak, a homeowner planning a new roof, and a property manager who checks licence and insurance before booking.",
+    why: "These visitors arrive with different levels of urgency, so one shared journey would slow someone down. Emergencies get a call button, planners get a short quote form, and managers can ask for the insurance certificate or book an inspection.",
+    // 2 · Design Process & Final Outcome
+    process: [
+      ["Research", "Broke down the brief into the business, its services, trust factors and three visitor types."],
+      ["Ideate", "Compared each visitor's priority, concern and main action, then mapped their journeys and the site structure."],
+      ["Prototype", "Two homepage wireframes, five logo sketches, then the final brand and screens in Figma."],
+      ["Refine", "Moved urgent help and trust higher up, added an emergency path to the form, and designed an error state."]
+    ],
+    outcome: "A simple brand, a mobile homepage and a three-step quote flow, with an emergency path that puts a call button before the form.",
+    outcomeImg: "assets/img/kestrowe.jpg",
+    // Looping animation shown right after the two panels
+    video: {
+      title: "The quote flow in motion",
+      note: "From the homepage to the confirmation, then the emergency path for an active leak.",
+      src: "assets/video/kestrowe-flow.mp4",
+      poster: "assets/img/kestrowe-flow-poster.jpg"
+    },
+    // Clickable prototype. "scroll: true" lets a long screen scroll inside the phone.
+    prototype: {
+      title: "Try the quote flow",
+      note: "Scroll the homepage, tap Get a free quote, then try both Roof replacement and Active leak.",
+      screens: [
+        { id: "home", name: "Homepage", scroll: true, img: "assets/img/proto/kestrowe-home.jpg", hot: [
+          { x: 7.5, y: 16.2, w: 83.9, h: 2.0, to: "service", label: "Get a free quote" },
+          { x: 7.5, y: 86.6, w: 84.2, h: 2.0, to: "service", label: "Get a free quote" },
+          { x: 51.6, y: 95.1, w: 42.8, h: 3.2, to: "service", label: "Get a free quote" } ] },
+        { id: "service", name: "Choose a service", scroll: true, img: "assets/img/proto/kestrowe-service.jpg", hot: [
+          { x: 7.5, y: 31.7, w: 84.3, h: 4.7, to: "selected", label: "Roof replacement" },
+          { x: 7.5, y: 67.0, w: 84.3, h: 4.7, to: "emergency", label: "Active leak" },
+          { x: 5.7, y: 8.7, w: 28.5, h: 3.3, to: "home", label: "Homepage" } ] },
+        { id: "selected", name: "Service selected", scroll: true, img: "assets/img/proto/kestrowe-selected.jpg", hot: [
+          { x: 8.0, y: 85.8, w: 84.2, h: 4.7, to: "details", label: "Continue" },
+          { x: 7.5, y: 66.9, w: 84.3, h: 4.7, to: "emergency", label: "Active leak" },
+          { x: 5.7, y: 7.2, w: 28.5, h: 3.3, to: "home", label: "Homepage" } ] },
+        { id: "emergency", name: "Emergency", scroll: true, img: "assets/img/proto/kestrowe-emergency.jpg", hot: [
+          { x: 8.1, y: 81.1, w: 84.1, h: 4.7, to: "service", label: "Back to services" },
+          { x: 8.1, y: 86.6, w: 84.1, h: 4.7, to: "details", label: "Continue" } ] },
+        { id: "details", name: "Your details", scroll: true, img: "assets/img/proto/kestrowe-details.jpg", hot: [
+          { x: 7.3, y: 83.9, w: 84.1, h: 3.8, to: "review", label: "Continue" },
+          { x: 7.3, y: 88.7, w: 84.1, h: 3.8, to: "selected", label: "Back" } ] },
+        { id: "review", name: "Review", scroll: true, img: "assets/img/proto/kestrowe-review.jpg", hot: [
+          { x: 7.2, y: 84.7, w: 84.2, h: 3.6, to: "confirmation", label: "Submit request" },
+          { x: 7.2, y: 89.3, w: 84.2, h: 3.6, to: "details", label: "Back" } ] },
+        { id: "confirmation", name: "Confirmation", scroll: true, img: "assets/img/proto/kestrowe-confirmation.jpg", hot: [
+          { x: 7.6, y: 89.4, w: 84.1, h: 4.6, to: "home", label: "Back to homepage" } ] }
+      ]
+    },
+    story: [
+      {
+        h: "Three visitors, one page",
+        text: "The brief described three situations. I put them side by side to see what each person needs first, and that table became the plan for the homepage.",
+        points: [
+          "Emergency: needs speed, worries about damage, wants to call",
+          "Planning: needs confidence, worries about price and quality, wants a quote",
+          "Property manager: needs verification, worries about liability, wants to book an inspection"
+        ],
+        imgs: ["assets/img/cs/kestrowe-table.jpg"]
+      },
+      {
+        h: "Mapping the journeys",
+        text: "I followed each visitor from arriving on the site to getting an answer. I also listed what could make the site fail them: a hidden phone number, too much text before the main action, unclear insurance proof and a long form.",
+        imgs: ["assets/img/cs/kestrowe-journey.jpg"]
+      },
+      {
+        h: "From wireframe to homepage",
+        text: "The first wireframe mostly served someone planning a new roof. The second gave the other two visitors a way in.",
+        points: [
+          "The headline now speaks to both damage and new roofs",
+          "The emergency button shows 24/7 and has space for the phone number",
+          "Insurance certificate and inspection links were added for property managers",
+          "Reviews, warranty and a fixed Call and Quote bar were added"
+        ],
+        imgs: ["assets/img/cs/kestrowe-wireframes.jpg"],
+        cap: "First wireframe, second wireframe and final homepage."
+      },
+      {
+        h: "Drawing the logo",
+        text: "I sketched roofs, a bird and a letter K in Procreate. The K was the simplest, and its two slanted strokes already look like the slopes of a roof. I redrew it in Figma with even strokes and gaps.",
+        imgs: ["assets/img/cs/kestrowe-logo-sketches.jpg", "assets/img/cs/kestrowe-logo.jpg"],
+        big: true
+      },
+      {
+        h: "A colour for every job",
+        text: "Slate and copper give the brand a solid, warm feel. Red is kept for emergencies and form errors, so it always means “look here now”. The type is Inter throughout.",
+        imgs: ["assets/img/cs/kestrowe-palette.jpg"]
+      },
+      {
+        h: "The homepage",
+        text: "Both main actions appear near the top, followed by licence, warranty and inspection details. Services, the company story and reviews come after that for people who are still comparing.",
+        imgs: ["assets/img/cs/kestrowe-homepage.jpg"]
+      },
+      {
+        h: "Asking for a quote",
+        text: "The form asks for a service, a few details and a final check. Every step has a way back, and the confirmation screen explains what happens next.",
+        imgs: ["assets/img/cs/kestrowe-flow.jpg"]
+      },
+      {
+        h: "When it can't wait",
+        text: "Someone with an active leak shouldn't have to fill in a form. Choosing that option brings up a large call button straight away. They can still continue with a quote if it isn't urgent.",
+        imgs: ["assets/img/cs/kestrowe-emergency.jpg"]
+      },
+      {
+        h: "When something goes wrong",
+        text: "If the postal code isn't valid, the field turns red and a short message says what to fix.",
+        imgs: ["assets/img/cs/kestrowe-error.jpg"]
+      },
+      {
+        h: "What's next",
+        points: [
+          "Next: test the flow with homeowners, since the visitor types came from the brief and not from interviews",
+          "Fictional client: the reviews are samples and the photos are placeholders"
+        ]
+      }
+    ],
+    links: []
+  },
+
   /* ---------------------------------------------------------------- First Five Minutes */
   {
     id: "firstfive",

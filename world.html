@@ -5,7 +5,7 @@
 <script>
   // always show the newest version: compare with version.txt and reload once if this page is an old saved copy
   (function () {
-    var SITE_V = "20261130e";
+    var SITE_V = "20261222b";
     try {
       fetch("version.txt", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (v) {
         v = (v || "").trim();
@@ -245,6 +245,10 @@ dialog.case::backdrop{background:rgba(5,6,10,.8); backdrop-filter:blur(4px)}
 .pt-screen{position:relative; aspect-ratio:442/984; border-radius:32px; overflow:hidden; background:#f4f1ff}
 .pt-view{position:absolute; inset:0; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s}
 .pt-view img{width:100%; height:100%; object-fit:cover}
+.pt-view.long{overflow-y:auto; scrollbar-width:none}
+.pt-view.long::-webkit-scrollbar{display:none}
+.pt-page{position:relative; height:100%}
+.pt-view.long .pt-page, .pt-view.long img{height:auto}
 .pt-view.in-left{animation:ptin .35s cubic-bezier(.2,.8,.2,1)}
 .pt-view.out{opacity:0; transform:translateX(-12%)}
 @keyframes ptin{from{transform:translateX(18%); opacity:0}}
@@ -375,6 +379,12 @@ dialog.case.ed[data-theme="budgetbuddy"]{--paper:#FBFAFF; --ink:#1D1440; --ink-2
   --f-head:"Baloo 2", system-ui, sans-serif; --f-text:"Mulish", system-ui, sans-serif; --head-w:800; --head-track:-.015em;
   --title-bg:#2B1D5C; --title-fg:#FFFFFF}
 dialog.case.ed[data-theme="budgetbuddy"] .cs-title h2{color:#FFD84D}
+
+/* ---- Kestrowe Roofing: Inter, the font used in the design; slate with a copper edge */
+dialog.case.ed[data-theme="kestrowe"]{--paper:#F7F5F1; --ink:#1F2A37; --ink-2:#4B5563; --soft:#DDD7CC;
+  --f-head:"Inter", system-ui, sans-serif; --f-text:"Inter", system-ui, sans-serif; --head-w:700; --head-track:-.03em;
+  --title-bg:#1F2A37; --title-fg:#F7F5F1}
+dialog.case.ed[data-theme="kestrowe"] .cs-title{border-bottom:10px solid #9A5323}
 
 /* ---- First Five Minutes: Atkinson Hyperlegible (made for people who need to read fast); emergency red */
 dialog.case.ed[data-theme="firstfive"]{--paper:#FFFFFF; --ink:#111111; --ink-2:#555555; --soft:#E6E6E6;
@@ -507,7 +517,7 @@ dialog.case::backdrop{background:rgba(10,8,6,.82)}
 </dialog>
 
 <!-- All your text, links and projects are in content.js -->
-<script src="content.js?v=20261130e"></script>
+<script src="content.js?v=20261222b"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -536,6 +546,7 @@ const THEMES = {
   grateo:      { acc: "#4F7326", fonts: "family=Khand:wght@500;600;700&family=Mukta:wght@400;500;700" },
   posture:     { acc: "#1F5FA0", fonts: "family=Rajdhani:wght@500;600;700&family=Overpass:ital,wght@0,400;0,600;0,700;1,400" },
   budgetbuddy: { acc: "#5B3FD1", fonts: "family=Baloo+2:wght@600;700;800&family=Mulish:ital,wght@0,400;0,600;0,700;1,400" },
+  kestrowe:    { acc: "#9A5323", fonts: "family=Inter:ital,wght@0,400;0,600;0,700;1,400" },
   firstfive:   { acc: "#D21F1F", fonts: "family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400" },
   jhamela:     { acc: "#C2185B", fonts: "family=Yatra+One&family=Hind:wght@400;500;600;700" },
   default:     { acc: "#A8461F", fonts: "family=Eczar:wght@600&family=Hind:wght@400;600;700" }
@@ -705,9 +716,9 @@ function openCase(pid) {
     const holder = $("#pt-screen");
     const show = (sid, dir) => {
       const sc = pr.screens.find(x => x.id === sid) || pr.screens[0];
-      const el = document.createElement("div"); el.className = "pt-view" + (dir ? " in-" + dir : "");
-      el.innerHTML = '<img src="' + esc(sc.img) + '" alt="' + esc(sc.name) + ' screen">' +
-        (sc.hot || []).map(hs => '<button type="button" class="pt-hot" style="left:' + hs.x + '%;top:' + hs.y + '%;width:' + hs.w + '%;height:' + hs.h + '%" data-to="' + esc(hs.to) + '" data-cursor="' + esc(hs.label || "Tap") + '" aria-label="' + esc(hs.label || "Open " + hs.to) + '"></button>').join("");
+      const el = document.createElement("div"); el.className = "pt-view" + (sc.scroll ? " long" : "") + (dir ? " in-" + dir : "");
+      el.innerHTML = '<div class="pt-page"><img src="' + esc(sc.img) + '" alt="' + esc(sc.name) + ' screen">' +
+        (sc.hot || []).map(hs => '<button type="button" class="pt-hot" style="left:' + hs.x + '%;top:' + hs.y + '%;width:' + hs.w + '%;height:' + hs.h + '%" data-to="' + esc(hs.to) + '" data-cursor="' + esc(hs.label || "Tap") + '" aria-label="' + esc(hs.label || "Open " + hs.to) + '"></button>').join("") + '</div>';
       const old = holder.querySelector(".pt-view"); if (old) { old.classList.add("out"); setTimeout(() => old.remove(), 350); }
       holder.appendChild(el);
       el.querySelectorAll(".pt-hot").forEach(b => b.addEventListener("click", () => show(b.dataset.to, "left")));
@@ -730,6 +741,6 @@ dlg.addEventListener("scroll", () => {
 $("#close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 </script>
-<script src="cursor.js?v=20261130e"></script>
+<script src="cursor.js?v=20261222b"></script>
 </body>
 </html>
