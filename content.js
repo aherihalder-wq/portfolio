@@ -787,7 +787,7 @@ const PROJECTS = [
         text: "The first wireframe mostly served someone planning a new roof. The second gave the other two visitors a way in.",
         points: [
           "The headline now speaks to both damage and new roofs",
-          "The emergency button shows 24/7 and has space for the phone number",
+          "The emergency button shows 24/7 and the phone number",
           "Insurance certificate and inspection links were added for property managers",
           "Reviews, warranty and a fixed Call and Quote bar were added"
         ],
