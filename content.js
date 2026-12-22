@@ -703,6 +703,10 @@ const PROJECTS = [
     note: "Concept project for a fictional client.",
     img: "assets/img/kestrowe.jpg",
     doorImg: "assets/img/kestrowe-door.jpg",
+    // Case study masthead: the K mark (redrawn from the logo), where the business is, and a summary row
+    mark: '<svg viewBox="0 0 567 412"><path d="M0 0h99v150L0 232z"/><path d="M332 0h152L0 408V279z"/><path d="M310 195l257 217H414L232 258z"/></svg>',
+    place: "Roofing · Hamilton and Niagara, Ontario",
+    meta: [["Role", "Solo brand and UX designer"], ["Platform", "Mobile web"], ["Tools", "Figma, Procreate"], ["Deliverables", "Logo, colour system, mobile homepage, quote flow"]],
     tags: ["Brand identity", "Mobile web", "User flows"],
     team: "Solo project",
     specs: [
@@ -813,6 +817,7 @@ const PROJECTS = [
       },
       {
         h: "When it can't wait",
+        tone: "alert",
         text: "Someone with an active leak shouldn't have to fill in a form. Choosing that option brings up a large call button straight away. They can still continue with a quote if it isn't urgent.",
         imgs: ["assets/img/cs/kestrowe-emergency.jpg"]
       },
